@@ -1,12 +1,191 @@
-/* Shared palette and responsive dashboard layout */
-:root { --accent:#63334b; --paper:#f8f5f2; --ink:#29232a; }
-body { background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif; }
-header { background:white; border-bottom:1px solid #ddd3d7; }
-.navbar-brand {font-weight:800; color:var(--ink);}.navbar-brand span {color:var(--accent);}
-.nav-link.active {font-weight:700; text-decoration:underline;}
-.hero {background:#eadce4; padding:clamp(1.5rem,5vw,3.5rem); border-radius:1.25rem;}
-h1 {font-weight:750; letter-spacing:-.035em;}.eyebrow {font-size:.75rem; letter-spacing:.12em; font-weight:700;}
-.panel {background:white; border:1px solid #e1d8dc; border-radius:1rem; padding:1.5rem;}
-.feature-content > .col {margin-bottom:1rem;}.btn-primary {--bs-btn-bg:#63334b;--bs-btn-border-color:#63334b;--bs-btn-hover-bg:#482438;--bs-btn-hover-border-color:#482438;}.btn-outline-primary {--bs-btn-color:#63334b;--bs-btn-border-color:#63334b;--bs-btn-hover-bg:#63334b;--bs-btn-hover-border-color:#63334b;}
-a {color:#63334b;} :focus-visible {outline:3px solid #63334b;outline-offset:3px;}
-@media(max-width:576px){.panel{padding:1rem;} .hero{border-radius:.75rem;}}
+
+/* ========================================
+   SHARED COLOR PALETTE
+======================================== */
+
+:root {
+    --accent: #63334b;
+    --accent-hover: #482438;
+    --paper: #f8f5f2;
+    --ink: #29232a;
+    --soft-mauve: #eadce4;
+    --border: #e1d8dc;
+    --muted: #655d63;
+    --surface: #ffffff;
+}
+
+/* Base page styling */
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Navigation */
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.navbar-brand span {
+    color: var(--accent);
+}
+
+.nav-link.active {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.nav-link:hover {
+    color: var(--accent);
+}
+
+/* Page introductions */
+
+.hero {
+    background: var(--soft-mauve);
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: 1.25rem;
+}
+
+h1 {
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+/* Dashboard panels */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 3px 12px rgba(41, 35, 42, 0.04);
+}
+
+.feature-content > .col {
+    margin-bottom: 1rem;
+}
+
+.panel h2 {
+    margin-bottom: 1rem;
+}
+
+/* Bootstrap button customization */
+
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent-hover);
+    --bs-btn-hover-border-color: var(--accent-hover);
+    --bs-btn-active-bg: var(--accent-hover);
+    --bs-btn-active-border-color: var(--accent-hover);
+    --bs-btn-disabled-bg: var(--accent);
+    --bs-btn-disabled-border-color: var(--accent);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent);
+    --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-bg: var(--accent-hover);
+    --bs-btn-active-border-color: var(--accent-hover);
+    --bs-btn-disabled-color: var(--accent);
+}
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* Forms and accessibility */
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(99, 51, 75, 0.15);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Student task list */
+
+.completed-task {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.list-group-item {
+    overflow-wrap: anywhere;
+}
+
+.list-group-item .btn {
+    flex-shrink: 0;
+}
+
+/* API search results */
+
+#book-results .list-group-item {
+    padding: 1rem;
+}
+
+#book-status,
+#weather {
+    line-height: 1.8;
+}
+
+/* Footer */
+
+footer {
+    color: var(--muted);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 576px) {
+    .panel {
+        padding: 1rem;
+    }
+
+    .hero {
+        border-radius: 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    form > .btn {
+        width: 100%;
+    }
+
+    .list-group-item {
+        flex-wrap: wrap;
+    }
+}
