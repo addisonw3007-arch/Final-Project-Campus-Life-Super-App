@@ -1,20 +1,31 @@
 
 /* ========================================
    SHARED COLOR PALETTE
+   Muted crimson and warm neutral colors
 ======================================== */
 
 :root {
-    --accent: #63334b;
-    --accent-hover: #482438;
+    --accent: #922f40;
+    --accent-hover: #702333;
+    --accent-rgb: 146, 47, 64;
     --paper: #f8f5f2;
-    --ink: #29232a;
-    --soft-mauve: #eadce4;
-    --border: #e1d8dc;
+    --ink: #292529;
+    --soft-rose: #ead3d6;
+    --soft-mauve: var(--soft-rose);
+    --border: #e1d4d6;
     --muted: #655d63;
     --surface: #ffffff;
+
+    /* Customize Bootstrap theme colors */
+    --bs-primary: var(--accent);
+    --bs-primary-rgb: var(--accent-rgb);
+    --bs-link-color: var(--accent);
+    --bs-link-hover-color: var(--accent-hover);
 }
 
-/* Base page styling */
+/* ========================================
+   BASE PAGE STYLING
+======================================== */
 
 body {
     background: var(--paper);
@@ -28,7 +39,14 @@ header {
     border-bottom: 1px solid var(--border);
 }
 
-/* Navigation */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
 
 .navbar-brand {
     font-weight: 800;
@@ -39,20 +57,29 @@ header {
     color: var(--accent);
 }
 
-.nav-link.active {
+.nav-link {
+    color: var(--ink);
+}
+
+.nav-link.active,
+.navbar-nav .nav-link.active {
+    color: var(--accent);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 5px;
 }
 
-.nav-link:hover {
-    color: var(--accent);
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--accent-hover);
 }
 
-/* Page introductions */
+/* ========================================
+   PAGE INTRODUCTIONS
+======================================== */
 
 .hero {
-    background: var(--soft-mauve);
+    background: var(--soft-rose);
     padding: clamp(1.5rem, 5vw, 3.5rem);
     border-radius: 1.25rem;
 }
@@ -63,19 +90,23 @@ h1 {
 }
 
 .eyebrow {
+    color: var(--accent-hover);
     font-size: 0.75rem;
     letter-spacing: 0.12em;
     font-weight: 700;
 }
 
-/* Dashboard panels */
+/* ========================================
+   DASHBOARD PANELS
+======================================== */
 
 .panel {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 1rem;
     padding: 1.5rem;
-    box-shadow: 0 3px 12px rgba(41, 35, 42, 0.04);
+    box-shadow: 0 3px 12px rgba(41, 37, 41, 0.05);
+    overflow-wrap: anywhere;
 }
 
 .feature-content > .col {
@@ -86,28 +117,40 @@ h1 {
     margin-bottom: 1rem;
 }
 
-/* Bootstrap button customization */
+/* ========================================
+   BOOTSTRAP BUTTON CUSTOMIZATION
+   Maintain consistent button colors
+======================================== */
 
 .btn-primary {
+    --bs-btn-color: #ffffff;
     --bs-btn-bg: var(--accent);
     --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: #ffffff;
     --bs-btn-hover-bg: var(--accent-hover);
     --bs-btn-hover-border-color: var(--accent-hover);
+    --bs-btn-active-color: #ffffff;
     --bs-btn-active-bg: var(--accent-hover);
     --bs-btn-active-border-color: var(--accent-hover);
     --bs-btn-disabled-bg: var(--accent);
     --bs-btn-disabled-border-color: var(--accent);
+    --bs-btn-focus-shadow-rgb: var(--accent-rgb);
 }
 
 .btn-outline-primary {
     --bs-btn-color: var(--accent);
     --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: #ffffff;
     --bs-btn-hover-bg: var(--accent);
     --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-color: #ffffff;
     --bs-btn-active-bg: var(--accent-hover);
     --bs-btn-active-border-color: var(--accent-hover);
     --bs-btn-disabled-color: var(--accent);
+    --bs-btn-focus-shadow-rgb: var(--accent-rgb);
 }
+
+/* Link colors */
 
 a {
     color: var(--accent);
@@ -117,11 +160,16 @@ a:hover {
     color: var(--accent-hover);
 }
 
-/* Forms and accessibility */
+/* ========================================
+   FORMS AND ACCESSIBILITY
+   Visible focus indicators support
+   keyboard navigation
+======================================== */
 
-.form-control:focus {
+.form-control:focus,
+.form-select:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 0.2rem rgba(99, 51, 75, 0.15);
+    box-shadow: 0 0 0 0.2rem rgba(var(--accent-rgb), 0.18);
 }
 
 .form-check-input:checked {
@@ -129,12 +177,21 @@ a:hover {
     border-color: var(--accent);
 }
 
-:focus-visible {
+.form-check-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(var(--accent-rgb), 0.18);
+}
+
+:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
-/* Student task list */
+/* ========================================
+   STUDENT TASK LIST
+======================================== */
 
 .completed-task {
     text-decoration: line-through;
@@ -149,7 +206,9 @@ a:hover {
     flex-shrink: 0;
 }
 
-/* API search results */
+/* ========================================
+   API SEARCH RESULTS
+======================================== */
 
 #book-results .list-group-item {
     padding: 1rem;
@@ -160,13 +219,43 @@ a:hover {
     line-height: 1.8;
 }
 
-/* Footer */
+/* Keep embedded maps within the page */
+
+iframe {
+    max-width: 100%;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
 
 footer {
     color: var(--muted);
 }
 
-/* Mobile responsiveness */
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+    .panel {
+        padding: 1.25rem;
+    }
+
+    .hero {
+        padding: 2rem;
+    }
+
+    .navbar-nav {
+        gap: 0.25rem;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   Adjust spacing and controls for
+   smaller screens
+======================================== */
 
 @media (max-width: 576px) {
     .panel {
@@ -174,6 +263,7 @@ footer {
     }
 
     .hero {
+        padding: 1.5rem;
         border-radius: 0.75rem;
     }
 
@@ -187,5 +277,18 @@ footer {
 
     .list-group-item {
         flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+
+/* Respect users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
