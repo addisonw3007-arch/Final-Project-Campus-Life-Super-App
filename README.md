@@ -1,3 +1,7 @@
+## Live Website
+
+[Visit the Campus Life Super App](https://addisonw3007-arch.github.io/Final-Project-Campus-Life-Super-App/)
+
 # Campus Life Super App — MVP
 A student dashboard for William Jewell College, with six linked HTML pages.
 
