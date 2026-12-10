@@ -1,3 +1,8 @@
+/*
+ * Campus Life Super App
+ * Manages student interactions, local storage,
+ * and external API requests.
+ */
 
 /* ========================================
    CAMPUS LIFE SUPER APP
